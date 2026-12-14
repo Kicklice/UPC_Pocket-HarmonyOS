@@ -5,50 +5,114 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UPC Pocket 隐私声明</title>
 <style>
-  body { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; font: 16px/1.8 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; color: #221927; background: #fff6f8; }
-  h1 { font-size: 26px; } h2 { font-size: 19px; margin-top: 32px; }
+  body { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; font: 16px/1.85 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; color: #1b2430; background: #f7f9fc; }
+  h1 { font-size: 26px; margin-bottom: 6px; }
+  h2 { font-size: 19px; margin-top: 34px; padding-bottom: 6px; border-bottom: 1px solid #dde4ef; }
+  h3 { font-size: 16px; margin-top: 20px; }
   li { margin: 6px 0; }
-  .meta { color: #645768; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px; }
+  th, td { border: 1px solid #dde4ef; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #eef2f9; }
+  .meta { color: #5b6b82; font-size: 14px; }
+  .warn { background: #fff6e8; border-left: 4px solid #e0a44a; padding: 12px 14px; margin: 16px 0; }
+  code { background: #eef2f9; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
 </style>
 </head>
 <body>
+
 <h1>UPC Pocket 隐私声明</h1>
-<p class="meta">适用版本：1.1.x（HarmonyOS 外壳版）· 更新日期：2026-12-08</p>
+<p class="meta">应用名称：UPC Pocket（鸿蒙版）　版本：0.3.0（构建 1000300）<br>
+包名：com.upcpocket.hmos　开发者：<strong>【请填写你的实名或开发者主体名称】</strong><br>
+更新日期：2026-12-14　生效日期：2026-12-14</p>
 
-<p>UPC Pocket（以下简称"本应用"）是面向中国石油大学（华东）师生的非官方校园工具。本声明说明本应用如何处理你的信息。</p>
+<p>UPC Pocket 是面向中国石油大学（华东）师生的<strong>非官方</strong>校园工具，与学校官方无隶属关系。本声明说明本应用如何处理你的信息。请在使用前完整阅读。</p>
 
-<h2>一、我们不收集任何个人信息</h2>
+<div class="warn">
+本应用<strong>没有自建的账号服务器、业务服务器或统计服务</strong>。你的学校账号与密码只加密保存在你自己的手机上；本应用不收集使用统计，不含广告与第三方追踪 SDK。
+</div>
+
+<h2>一、我们处理哪些信息</h2>
+
+<p>本应用分为「离线功能」与「需要学校账号的功能」两类。以下信息<strong>全部保存在你的设备本地</strong>，不上传至开发者：</p>
+
+<table>
+<tr><th>信息类型</th><th>用途</th><th>是否必需</th><th>存放位置</th></tr>
+<tr><td>学校账号（学号/工号）与密码</td><td>登录学校系统，同步课表、成绩、查询余额与电量</td><td>仅登录类功能需要</td><td>设备加密存储（系统级加密键值库，关闭自动备份与云同步）</td></tr>
+<tr><td>学校会话（Cookie）</td><td>维持登录状态，避免频繁输入密码</td><td>同上</td><td>同上（加密存储）</td></tr>
+<tr><td>课表、日程、待办、专注记录</td><td>在应用内展示与提醒</td><td>否（可自行排课/添加）</td><td>设备本地</td></tr>
+<tr><td>校园卡余额、宿舍电量查询结果</td><td>展示余额/电量与本地趋势</td><td>否</td><td>设备本地</td></tr>
+<tr><td>成绩记录（导入或同步）</td><td>展示成绩与学分进度</td><td>否</td><td>设备加密存储</td></tr>
+<tr><td>惟真学堂课程进度</td><td>展示课程学习进度</td><td>否</td><td>设备加密存储</td></tr>
+<tr><td>AI 助手的服务商配置与密钥</td><td>你自行选择是否启用在线 AI</td><td>否（默认仅本机离线问答）</td><td>设备加密存储；密钥与所选服务商绑定</td></tr>
+<tr><td>外观偏好、桌面卡片设置</td><td>记住你的个性化设置</td><td>否</td><td>设备本地</td></tr>
+</table>
+
+<h2>二、网络访问与数据流向</h2>
+
+<h3>1. 直连学校官方服务</h3>
+<p>当你使用登录、课表同步、余额、电量、教室、惟真进度等功能时，本应用从你的手机<strong>直接连接学校官方服务</strong>，不经过开发者服务器。这属于你与学校之间的数据交互，受学校相应系统的规定约束。</p>
+<p>需注意：学校提供的部分校园卡与电量查询服务使用 <code>http</code> 明文协议，学号、房间号或查询结果可能在传输中明文可见。请仅在可信网络下按需使用。</p>
+
+<h3>2. 可选的在线 AI 服务</h3>
+<p>本应用的 AI 助手默认<strong>只在本机回答</strong>（查询校历、培养方案、通讯录等公开数据，不联网）。<strong>只有你主动配置服务商与 API 密钥后</strong>，你提出的问题与必要的对话上下文才会发送到<strong>你自行选择的</strong>服务商（如 DeepSeek、阿里云百炼，或你填写的其他兼容服务）。</p>
 <ul>
-  <li>本应用<strong>不设账号体系</strong>，不要求注册、登录，不采集姓名、学号、手机号、身份证号等任何个人身份信息。</li>
-  <li>本应用<strong>不内置统计、广告或第三方 SDK</strong>，不上报任何使用数据。</li>
-  <li>本应用自身<strong>不发起任何网络请求</strong>：全部页面与数据随安装包提供，在设备本地运行。</li>
+  <li>开发者不运营该 AI 服务，也不接触你的提问内容；</li>
+  <li>所选服务商如何处理数据，适用其各自的隐私政策；</li>
+  <li>应用默认开启「仅本机个人数据」，个人成绩等结果仅在本机展示，需你逐次确认才会交给模型；</li>
+  <li>发送前会拦截常见敏感内容（学号、密钥、手机号、身份证、密码格式）。</li>
 </ul>
 
-<h2>二、数据只保存在你的设备上</h2>
+<h3>3. 开发者不收集使用数据</h3>
+<p>本应用<strong>不含</strong>统计 SDK、崩溃上报、广告 SDK，不上报使用时长、点击行为、设备标识等信息。</p>
+
+<h2>三、权限使用说明</h2>
+<table>
+<tr><th>权限</th><th>用途</th><th>何时申请</th></tr>
+<tr><td>网络访问</td><td>连接学校服务与你选择的 AI 服务</td><td>安装时声明</td></tr>
+<tr><td>隐私窗口（防截屏）</td><td>在账号、密码等敏感页面阻止截屏，防止凭据泄露</td><td>安装时声明</td></tr>
+<tr><td>发布代理提醒</td><td>按你设置的待办/日程时间发出提醒</td><td>安装时声明；首次设置提醒时请求通知权限</td></tr>
+</table>
+<p class="meta">本版本未申请定位、相机、麦克风、通讯录、存储读写等权限。后续版本若新增（例如日历写入、语音添加待办），将在本声明同步更新后再发布。</p>
+
+<h2>四、数据的存储、共享与删除</h2>
 <ul>
-  <li>你创建的待办、个人日程、专注记录、导入的课表与外观偏好，仅保存在本应用在本机的私有存储中（浏览器内核提供的 localStorage / IndexedDB）。</li>
-  <li>这些数据<strong>不会上传</strong>到任何服务器，开发者无法访问。</li>
-  <li>卸载本应用即删除上述全部数据。</li>
+  <li><strong>存储位置</strong>：全部数据保存在本机应用私有空间；学校账号、会话、成绩、密钥使用系统加密存储，并关闭系统自动备份与云同步。</li>
+  <li><strong>共享范围</strong>：除上述「学校官方服务」与「你自行选择的 AI 服务商」外，本应用不向任何第三方提供你的信息。</li>
+  <li><strong>卸载即清除</strong>：卸载本应用会删除全部本地数据。</li>
+  <li><strong>解绑账号</strong>：在「设置 → 学校账号」中解除绑定，会清除本机的学校凭据、会话、课表/成绩/余额/电量缓存与 AI 会话，<strong>自建的日程与待办会保留</strong>。</li>
+  <li><strong>桌面卡片隐私</strong>：卡片上的个人日程与账户数值默认隐藏，可在「设置 → 桌面卡片」中控制是否显示。</li>
 </ul>
 
-<h2>三、外部链接</h2>
+<h2>五、你的权利</h2>
 <ul>
-  <li>应用内指向学校官方网页（教务、校园卡、图书馆等）的链接，会交由<strong>系统浏览器</strong>打开。</li>
-  <li>你在学校网页中的登录与操作受学校相应系统的隐私政策约束，与本应用无关；本应用不读取、不保存你在学校网页中的账号密码或会话。</li>
+  <li><strong>知情与选择</strong>：不登录即可使用课表（手动排课）、日程待办、专注、校历、培养方案、通讯录等全部离线功能。</li>
+  <li><strong>访问与导出</strong>：课表可导出为 JSON 或日历文件；待办与日程可查看与编辑。</li>
+  <li><strong>删除</strong>：可随时解绑账号清除学校相关数据，或卸载应用删除全部数据。</li>
+  <li><strong>撤回同意</strong>：可随时在系统设置中关闭本应用的通知权限；关闭后提醒功能不可用，其余功能不受影响。</li>
 </ul>
 
-<h2>四、权限说明</h2>
+<h2>六、未成年人</h2>
+<p>本应用面向高校师生，不针对未成年人提供服务，也不会有意收集未成年人信息。</p>
+
+<h2>七、安全措施与风险提示</h2>
 <ul>
-  <li>本应用不申请定位、相机、麦克风、通讯录、存储读写等任何敏感权限。</li>
+  <li>学校密码采用系统级加密存储，不解明文落盘；诊断与日志不包含密码、会话与业务内容。</li>
+  <li>本应用直接连接学校系统，实际安全性也取决于你的设备与网络环境：请勿在已 Root、装有可疑应用或存在劫持风险的网络中使用本应用保存学校账号。</li>
+  <li>本应用为<strong>非官方工具</strong>，学校系统政策或接口调整可能导致部分功能临时不可用。</li>
 </ul>
 
-<h2>五、未成年人</h2>
-<p>本应用不面向未成年人单独提供服务，也不主动收集任何用户信息。</p>
+<h2>八、开源与署名</h2>
+<p>本应用基于开源项目演进，遵循 AGPL-3.0-only 许可。所用公开数据（如校历、培养方案、通讯录）来自学校公开渠道；校园地图数据（若后续版本提供）来自 © OpenStreetMap contributors，按 ODbL 1.0 分发。</p>
 
-<h2>六、声明更新与联系</h2>
-<p>本声明如有更新，将随应用版本发布。疑问可通过项目仓库 Issue 反馈：
-<a href="https://github.com/dlam12138/UPCPocket">github.com/dlam12138/UPCPocket</a>。</p>
+<h2>九、声明更新</h2>
+<p>本声明如有变更，将随新版本发布并在本页更新日期与生效日期。重大变更会在应用内提示。历史版本声明可向下方联系方式索取。</p>
 
-<p class="meta">本应用基于 MIT 许可的开源项目 UPC Pocket 演进；校园地图数据 © OpenStreetMap contributors（ODbL 1.0）。</p>
+<h2>十、联系我们</h2>
+<p>开发者：<strong>汪铭旭</strong><br>
+联系邮箱：<strong>2186867439@qq.com</strong><br>
+项目主页 / 问题反馈：<strong>【请填写你的代码仓库地址，如无可填开发者联系邮箱】</strong></p>
+
+<p class="meta">本声明为应用发布所需的正式文本，最后更新于 2026-12-14。若你使用华为标准化隐私声明托管服务，本页内容可作为填写参考，实际生效文本以 AGC 托管的版本为准。</p>
+
 </body>
 </html>
